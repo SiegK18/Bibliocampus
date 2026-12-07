@@ -1,0 +1,22 @@
+{
+  "name": "expose_gl_matricule1_matricule2",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "test:sqlite": "node scripts/verify-sqlite.mjs"
+  },
+  "dependencies": {
+    "expo": "~54.0.0",
+    "expo-dev-client": "~6.0.0",
+    "expo-sqlite": "~16.0.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "@react-native-firebase/app": "^23.8.0",
+    "@react-native-firebase/auth": "^23.8.0",
+    "@react-native-google-signin/google-signin": "^16.0.0"
+  }
+}

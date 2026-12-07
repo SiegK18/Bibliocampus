@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+.git/
+android/
+ios/
+.env
+credentials.json
+signing/
+# Firebase client configuration is required by Expo prebuild on the build server.
+!google-services.json

@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Biblio Campus",
+    "slug": "biblio-campus",
+    "scheme": "bibliocampus",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.bibliocampus.expose",
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 2
+    },
+    "plugins": [
+      "expo-sqlite",
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      "@react-native-google-signin/google-signin"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a713d17a-cc20-43e4-b151-7747e3cafadd"
+      }
+    },
+    "owner": "siegk18",
+    "version": "1.0.1"
+  }
+}
