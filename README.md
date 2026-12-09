@@ -70,7 +70,20 @@ adb reverse tcp:8081 tcp:8081
 npm.cmd start -- --localhost
 ```
 
-Le téléphone doit apparaître avec l'état `device` dans ADB. Un téléphone simplement branché pour la charge n'est pas encore utilisable pour les tests : le débogage USB doit être activé et ce PC autorisé sur le téléphone.
+Pour ouvrir le QR code en Wi-Fi, le téléphone et le PC doivent être sur le même réseau. Depuis une nouvelle session PowerShell, démarrez Metro en mode LAN :
+
+```powershell
+npm.cmd start -- --lan
+```
+
+`npm.cmd start` ouvre le QR code pour **Expo Go** : la bibliothèque fonctionne, avec un bouton « Continuer en mode démo » (et la connexion e-mail si les variables `EXPO_PUBLIC_FIREBASE_*` de `.env.example` sont remplies). Google et GitHub nécessitent le build de développement : lancez alors `npm.cmd run start:dev` et ouvrez le QR code avec l'application Biblio Campus installée. Si le téléphone n'arrive toujours pas à joindre Metro, vérifiez que le pare-feu Windows autorise Node.js sur le réseau privé, ou essayez `npm.cmd start -- --tunnel`.
+
+Pour une connexion USB uniquement, le téléphone doit apparaître avec l'état `device` dans ADB. Activez le débogage USB, autorisez ce PC sur le téléphone, puis utilisez le transfert de port et le mode localhost :
+
+```powershell
+adb reverse tcp:8081 tcp:8081
+npm.cmd start -- --localhost
+```
 
 Le projet Firebase configuré est `bibliocampus-b0b14`, et le package Android est `com.bibliocampus.expose`. Le fichier `.env` contient l'identifiant public du client OAuth Web de ce même projet. Le secret OAuth GitHub reste uniquement dans la console Firebase.
 

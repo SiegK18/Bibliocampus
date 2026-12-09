@@ -1,30 +1,16 @@
-import { getAuth, createUserWithEmailAndPassword, OAuthProvider,
-  GoogleAuthProvider, signInWithCredential, signInWithEmailAndPassword,
-  signInWithRedirect, signOut, onAuthStateChanged } from '@react-native-firebase/auth';
-import { GoogleSignin, isSuccessResponse } from '@react-native-google-signin/google-signin';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 
-const auth = getAuth();
-const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+// Expo Go ne contient pas les modules natifs Firebase / Google Sign-In.
+// On charge donc l'implémentation adaptée à l'environnement, à la demande.
+export const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
-export const observeUser = (listener) => onAuthStateChanged(auth, listener);
-export const login = (email, password) => signInWithEmailAndPassword(auth, email.trim(), password);
-export const register = (email, password) => createUserWithEmailAndPassword(auth, email.trim(), password);
-export const loginGitHub = () => signInWithRedirect(auth, new OAuthProvider('github.com'));
-export const logout = async () => {
-  await signOut(auth);
-  if (webClientId) await GoogleSignin.signOut().catch(() => {});
-};
+const impl = isExpoGo ? require('./auth.expo-go') : require('./auth.native-modules');
 
-export async function loginGoogle() {
-  if (!webClientId) {
-    const error = new Error('Client OAuth Web Google absent.');
-    error.code = 'biblio/google-unavailable';
-    throw error;
-  }
-  GoogleSignin.configure({ webClientId });
-  await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-  const result = await GoogleSignin.signIn();
-  if (!isSuccessResponse(result)) return;
-  if (!result.data.idToken) throw new Error('Google n’a pas renvoyé le jeton de connexion.');
-  await signInWithCredential(auth, GoogleAuthProvider.credential(result.data.idToken));
-}
+export const observeUser = impl.observeUser;
+export const login = impl.login;
+export const register = impl.register;
+export const loginGoogle = impl.loginGoogle;
+export const loginGitHub = impl.loginGitHub;
+export const logout = impl.logout;
+export const loginDemo = impl.loginDemo ?? (async () => {});
+export const hasFirebase = impl.hasFirebase ?? true;

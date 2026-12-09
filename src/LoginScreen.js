@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { login, loginGitHub, loginGoogle, register } from './auth';
+import { hasFirebase, isExpoGo, login, loginDemo, loginGitHub, loginGoogle, register } from './auth';
 import { Brand, Button, colors, Icon, styles } from './ui';
 
 const authErrors = {
@@ -15,6 +15,7 @@ const authErrors = {
   'auth/web-network-request-failed': 'Vérifiez votre connexion Internet, puis réessayez.',
   'PLAY_SERVICES_NOT_AVAILABLE': 'Les services Google Play sont indisponibles. Mettez-les à jour, puis réessayez.',
   'biblio/google-unavailable': 'La connexion avec Google est indisponible pour le moment.',
+  'biblio/expo-go-unavailable': 'Indisponible dans Expo Go. Utilisez le mode démo ou le build de développement.',
   'auth/invalid-email': 'L’adresse e-mail est invalide.',
   'auth/email-already-in-use': 'Un compte existe déjà pour cette adresse.',
   'auth/weak-password': 'Choisissez un mot de passe d’au moins 6 caractères.',
@@ -89,6 +90,15 @@ export function LoginScreen() {
           onPress={() => run(loginGoogle, 'Impossible de vous connecter avec Google. Réessayez ou choisissez une autre méthode.')} />
         <ProviderButton name="GitHub" icon="github" disabled={busy}
           onPress={() => run(loginGitHub, 'Impossible de vous connecter avec GitHub. Réessayez ou choisissez une autre méthode.')} />
+        {isExpoGo && (
+          <>
+            <Text style={styles.text}>
+              {hasFirebase ? 'Expo Go : seule la connexion e-mail est disponible.' : 'Expo Go : Firebase n’est pas configuré, utilisez le mode démo.'}
+            </Text>
+            <Button title="Continuer en mode démo" secondary disabled={busy}
+              onPress={() => run(loginDemo, 'Impossible d’ouvrir le mode démo.')} />
+          </>
+        )}
         {busy && <Text style={styles.text}>Connexion en cours…</Text>}
         {!!error && <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text>}
       </View>
