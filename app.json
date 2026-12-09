@@ -17,12 +17,12 @@
       "@react-native-firebase/auth",
       "@react-native-google-signin/google-signin"
     ],
+    "version": "1.0.1",
     "extra": {
       "eas": {
-        "projectId": "a713d17a-cc20-43e4-b151-7747e3cafadd"
+        "projectId": "4eb655cc-4f7b-48d3-8880-84b28e8c890b"
       }
     },
-    "owner": "siegk18",
-    "version": "1.0.1"
+    "owner": "en_z0"
   }
 }
